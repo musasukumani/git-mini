@@ -1,8 +1,14 @@
+import { activity, issues, profile, pullRequests, repositories } from "@/data/mock-data";
+import { DashboardOverview } from "@/components/dashboard/DashboardOverview";
+
 export default function HomePage() {
   return (
-    <main className="app-main">
-      <h1>Git Mini</h1>
-      <p>A compact developer dashboard is being assembled.</p>
-    </main>
+    <DashboardOverview
+      profile={profile}
+      repositories={repositories}
+      issues={issues}
+      pullRequests={pullRequests}
+      activity={activity}
+    />
   );
 }
