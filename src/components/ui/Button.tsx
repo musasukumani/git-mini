@@ -14,9 +14,9 @@ type LinkButtonProps = {
 };
 
 export function Button(props: ButtonProps | LinkButtonProps) {
-  const variant = props.variant ?? "secondary";
-
   if ("href" in props && props.href) {
+    const variant = props.variant ?? "secondary";
+
     return (
       <Link className={`button button-${variant}`} href={props.href}>
         {props.children}
@@ -24,7 +24,7 @@ export function Button(props: ButtonProps | LinkButtonProps) {
     );
   }
 
-  const { children, variant: _variant, ...buttonProps } = props as ButtonProps;
+  const { children, variant = "secondary", ...buttonProps } = props as ButtonProps;
 
   return (
     <button className={`button button-${variant}`} {...buttonProps}>
