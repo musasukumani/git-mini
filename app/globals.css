@@ -460,6 +460,39 @@ textarea {
   justify-content: center;
 }
 
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.compact-toolbar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pr-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-line h2 {
+  margin: 0;
+}
+
+.pr-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 @media (max-width: 760px) {
   .app-header {
     align-items: flex-start;
@@ -494,8 +527,15 @@ textarea {
 
   .repo-card-header,
   .section-heading,
-  .list-item {
+  .list-item,
+  .pr-row {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .compact-toolbar,
+  .pr-badges {
+    grid-template-columns: 1fr;
+    justify-content: flex-start;
   }
 }
