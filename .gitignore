@@ -1,7 +1,7 @@
 .superpowers/
+.worktrees/
 node_modules/
 .next/
 out/
 dist/
 .env*.local
-
