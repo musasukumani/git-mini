@@ -8,3 +8,5 @@ dist/
 tsconfig.tsbuildinfo
 .next-dev.log
 .next-dev.err.log
+
+.vercel
