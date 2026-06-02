@@ -1,8 +1,13 @@
 import type { ActivityEvent, Contributor, Issue, PullRequest, Repository } from "@/types/git-mini";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { CodeBlock } from "@/components/ui/CodeBlock";
 import { StatCard } from "@/components/ui/StatCard";
 import { getCheckLabel } from "@/lib/pull-request-utils";
+
+function getFileIcon(type: "file" | "folder") {
+  return type === "folder" ? "[dir]" : "[file]";
+}
 
 export function RepositoryDetail({
   repository,
@@ -21,10 +26,51 @@ export function RepositoryDetail({
   const repositoryPullRequests = pullRequests.filter((pullRequest) => pullRequest.repoId === repository.id);
   const repositoryActivity = activity.filter((event) => event.repoId === repository.id);
   const repositoryContributors = contributors.filter((contributor) => repository.contributorIds.includes(contributor.id));
+  const sourceFiles = repository.files.filter((file) => file.type === "file" && file.content);
 
   return (
     <div className="detail-grid">
       <section className="stack">
+        <div className="repo-action-bar" aria-label="Repository file controls">
+          <div className="branch-pill">main</div>
+          <span>{repository.contributorIds.length} contributors</span>
+          <span>{repository.files.length} files</span>
+        </div>
+        <Card className="file-browser">
+          <div className="file-browser-header">
+            <strong>{repository.name}</strong>
+            <span>Updated {repository.updatedAt}</span>
+          </div>
+          <div className="file-list" aria-label={`${repository.name} files`}>
+            {repository.files.map((file) => (
+              <article key={file.path} className="file-row">
+                <div className="file-name">
+                  <span aria-hidden="true">{getFileIcon(file.type)}</span>
+                  <strong>{file.path}</strong>
+                </div>
+                <p>{file.message}</p>
+                <span>{file.updatedAt}</span>
+              </article>
+            ))}
+          </div>
+        </Card>
+        <section className="stack" aria-labelledby="source-preview-heading">
+          <div className="section-heading">
+            <h2 id="source-preview-heading">Code preview</h2>
+            <Badge tone="info">{sourceFiles.length} files</Badge>
+          </div>
+          {sourceFiles.map((file) => (
+            <Card key={file.path} className="code-card">
+              <div className="code-card-header">
+                <strong>{file.path}</strong>
+                <span>
+                  {file.language} {file.size ? `- ${file.size}` : ""}
+                </span>
+              </div>
+              <CodeBlock code={file.content ?? ""} language={file.language ?? "Text"} />
+            </Card>
+          ))}
+        </section>
         <div className="stat-grid">
           <StatCard label="Stars" value={repository.stars} detail="Signals from developers" />
           <StatCard label="Forks" value={repository.forks} detail="Community copies" />

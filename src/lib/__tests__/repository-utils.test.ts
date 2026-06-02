@@ -14,7 +14,8 @@ const repos: Repository[] = [
     updatedAt: "2026-05-20",
     readme: "Alpha readme",
     topics: ["automation"],
-    contributorIds: ["u1"]
+    contributorIds: ["u1"],
+    files: []
   },
   {
     id: "beta",
@@ -27,7 +28,8 @@ const repos: Repository[] = [
     updatedAt: "2026-05-28",
     readme: "Beta readme",
     topics: ["design"],
-    contributorIds: ["u1", "u2"]
+    contributorIds: ["u1", "u2"],
+    files: []
   }
 ];
 

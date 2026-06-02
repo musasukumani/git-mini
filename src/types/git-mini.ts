@@ -40,6 +40,17 @@ export interface Repository {
   readme: string;
   topics: string[];
   contributorIds: string[];
+  files: RepositoryFile[];
+}
+
+export interface RepositoryFile {
+  path: string;
+  type: "file" | "folder";
+  language?: string;
+  size?: string;
+  updatedAt: string;
+  message: string;
+  content?: string;
 }
 
 export interface Issue {
